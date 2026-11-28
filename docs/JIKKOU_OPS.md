@@ -1,7 +1,7 @@
-path: ~/projects/pg-cdc/docs/JIKKOU.md
+path: ~/projects/pg-cdc/docs/JIKKOU_OPS.md
 descripton:
-Управление debezium-коннекторами через jikkou (GitOps).
-Манифесты: connectors/*.yaml. Конфиг: docker/jikkou/application.conf.
+Управление debezium-коннекторами через jikkou (GitOps): жизненный цикл, статус, дрейф.
+Манифесты: connectors/*.yaml. Конфигурация jikkou описана в JIKKOU_CONFIG.md.
 Alias jikkou = docker compose run --rm jikkou (запускать из docker/).
 
 

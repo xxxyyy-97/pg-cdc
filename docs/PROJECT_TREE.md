@@ -39,6 +39,8 @@ tree -a -I '.git|depricate'
     ├── DEBEZIUM.md
     ├── INFRASTRUCTURE.md
     ├── JIKKOU.md
+    ├── JIKKOU_CONFIG.md
+    ├── JIKKOU_OPS.md
     ├── JOURNAL.md
     ├── PROJECT_TREE.md
     ├── README.md
@@ -46,7 +48,7 @@ tree -a -I '.git|depricate'
     └── static
         └── add_journal.md
 
-10 directories, 24 files
+10 directories, 26 files
 ```
 
 Из листинга удалена папка **.git**.

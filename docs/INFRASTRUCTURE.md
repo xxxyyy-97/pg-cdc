@@ -180,7 +180,7 @@ COPY --from=fetch /tmp/postgresql.jar   /kafka/connect/kafka-connect-jdbc/
 ```bash
 awk 'FNR==1 {print "\n==>", FILENAME, "<==\n"} 1' 'docker/init/source/*'
 ```
-```sql
+```bash
 
 ==> docker/init/source/01-role-debezium.sh <==
 
@@ -223,7 +223,7 @@ EOSQL
 ```bash
 awk 'FNR==1 {print "\n==>", FILENAME, "<==\n"} 1' 'docker/init/target/*'
 ```
-```sql
+```bash
 
 ==> docker/init/target/01-role-loader.sh <==
 
@@ -281,10 +281,6 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
     ALTER TABLE cdc.orders_hist ADD PRIMARY KEY (kafka_partition, kafka_offset);
     GRANT SELECT, INSERT, UPDATE ON cdc.orders_hist TO ${TARGET_DEBEZIUM_USER};
 EOSQL
-
-
-
-
 
 ==> docker/init/target/04-views.sql <==
 

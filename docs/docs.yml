@@ -55,13 +55,13 @@ project:
           args: docker/connect/Dockerfile
           title: Описание oбраза debezium
         - cmd: awk
-          lang: sql
+          lang: bash
           args: 
             - 'FNR==1 {print "\n==>", FILENAME, "<==\n"} 1'
             - docker/init/source/*
           title: Настройка источника pg-source
         - cmd: awk
-          lang: sql
+          lang: bash
           args: 
             - 'FNR==1 {print "\n==>", FILENAME, "<==\n"} 1'
             - docker/init/target/*
@@ -88,7 +88,7 @@ project:
           title: consumer таблицы orders_hist в приемнике
 
     - item: journal
-      render: 25
+      render: 30
       file: JOURNAL.md
       description: |
         Журнал cdc.orders_hist: смысл полей, выбор версии строки, готовые запросы.
@@ -128,12 +128,45 @@ project:
           body: |
             [add_journal.md](static/add_journal.md)
 
-    - item: jikkou
-      render: 30
-      file: JIKKOU.md
+    - item: jikkou_config
+      render: 40
+      file: JIKKOU_CONFIG.md
       description: |
-        Управление debezium-коннекторами через jikkou (GitOps).
-        Манифесты: connectors/*.yaml. Конфиг: docker/jikkou/application.conf.
+        Конфигурация jikkou: два файла с разными ролями.
+        contexts.json выбирает активную конфигурацию, application.conf описывает подключение к Connect.
+      content:
+        - type: text
+          body: |
+            Цепочка загрузки: `JIKKOUCONFIG` (env в compose) → `contexts.json` → поле `configFile` → `application.conf` → `clusters[]`.
+            Манифесты коннекторов ссылаются на имя кластера из `application.conf` через label `kafka.jikkou.io/connect-cluster`.
+        - cmd: cat
+          lang: json
+          args: docker/jikkou/contexts.json
+          title: Выбор конфигурации (contexts.json)
+        - type: text
+          body: |
+            JSON-файл контекстов — аналог kubeconfig. `currentContext` указывает активный контекст,
+            `configFile` — путь к HOCON-конфигу внутри контейнера. Позволяет переключаться между
+            окружениями (`jikkou config use-context`), не правя сам HOCON.
+            Путь к этому файлу задаётся переменной `JIKKOUCONFIG` в docker-compose.yml.
+        - cmd: cat
+          lang: bash
+          args: docker/jikkou/application.conf
+          title: Подключение к кластерам (application.conf)
+        - type: text
+          body: |
+            HOCON-конфиг провайдеров. Ключевые моменты:
+            - `type` обязателен — без него jikkou регистрирует провайдер с **отключёнными** расширениями (контроллер и коллектор не работают);
+            - `provider.kafka.enabled = false` и `schemaregistry.enabled = false` — иначе CLI ждёт брокер на localhost:9092 и падает по таймауту;
+            - `clusters[].name` — то самое имя, которое указывается в label манифестов;
+            - `url` использует docker-сеть (`connect`), а не `localhost` — jikkou работает в контейнере.
+
+    - item: jikkou_ops
+      render: 45
+      file: JIKKOU_OPS.md
+      description: |
+        Управление debezium-коннекторами через jikkou (GitOps): жизненный цикл, статус, дрейф.
+        Манифесты: connectors/*.yaml. Конфигурация jikkou описана в JIKKOU_CONFIG.md.
         Alias jikkou = docker compose run --rm jikkou (запускать из docker/).
       content:
         - type: text

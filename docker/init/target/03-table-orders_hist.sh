@@ -35,7 +35,3 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
     ALTER TABLE cdc.orders_hist ADD PRIMARY KEY (kafka_partition, kafka_offset);
     GRANT SELECT, INSERT, UPDATE ON cdc.orders_hist TO ${TARGET_DEBEZIUM_USER};
 EOSQL
-
-
-
-
