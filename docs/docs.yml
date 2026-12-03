@@ -27,7 +27,7 @@ project:
           args:
             - flag: a
             - flag: I
-              value: '.git|depricate'
+              value: '.git|deprecated'
           title: Особенности структуры
         - type: text
           body: |

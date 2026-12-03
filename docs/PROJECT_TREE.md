@@ -8,7 +8,7 @@ descripton:
 ## Особенности структуры
 
 ```bash
-tree -a -I '.git|depricate'
+tree -a -I '.git|deprecated'
 ```
 ```bash
 .
@@ -38,7 +38,6 @@ tree -a -I '.git|depricate'
 └── docs
     ├── DEBEZIUM.md
     ├── INFRASTRUCTURE.md
-    ├── JIKKOU.md
     ├── JIKKOU_CONFIG.md
     ├── JIKKOU_OPS.md
     ├── JOURNAL.md
@@ -48,7 +47,7 @@ tree -a -I '.git|depricate'
     └── static
         └── add_journal.md
 
-10 directories, 26 files
+10 directories, 25 files
 ```
 
 Из листинга удалена папка **.git**.

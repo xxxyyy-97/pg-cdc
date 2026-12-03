@@ -26,4 +26,4 @@ Change Data Capture на базе PostgreSQL, Kafka и Debezium.
 | [PROJECT_TREE.md](./PROJECT_TREE.md) | в этом файле сохранена структура проекта pg-cdc. |
 
 ---
-*Последняя генерация: 2026-11-28 18:23*
+*Последняя генерация: 2026-12-03 15:17*
