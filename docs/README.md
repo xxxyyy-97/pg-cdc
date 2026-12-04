@@ -6,7 +6,7 @@
 > > Чтобы обновить документацию, измените исходные файлы или `docs.yml`, затем запустите:
 > >
 > > ```bash
-> > uv run llm-docs-gen --config docs/docs.yml
+> > uv run docs-gen --config docs/docs.yml
 > > ```
 
 Этот набор документов предоставляет полный технический контекст системы 
@@ -26,4 +26,4 @@ Change Data Capture на базе PostgreSQL, Kafka и Debezium.
 | [PROJECT_TREE.md](./PROJECT_TREE.md) | в этом файле сохранена структура проекта pg-cdc. |
 
 ---
-*Последняя генерация: 2026-12-03 15:17*
+*Последняя генерация: 2026-12-04 15:51*
